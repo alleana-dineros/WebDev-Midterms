@@ -12,10 +12,12 @@ use Illuminate\Notifications\Notifiable;
 
 #[Fillable(['name', 'email', 'password'])]
 #[Hidden(['password', 'remember_token'])]
-class User extends Authenticatable
+class BlogUser extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
+    protected $table = 'blog_users';
+    protected $primaryKey = 'user_id';
 
     /**
      * Get the attributes that should be cast.
