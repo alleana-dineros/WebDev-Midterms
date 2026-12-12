@@ -15,7 +15,7 @@
         @forelse($blogs as $blog)
         <tr>
             <td>{{ $blog -> title}}</td>
-            <td>{{ $blog -> desc}}</td>
+            <td>{{ $blog -> description}}</td>
             <td>{{ $blog -> user-> name }}</td>    
             <td>{{ $blog -> created_at->format('M, j, Y')}}</td>
         </tr>
