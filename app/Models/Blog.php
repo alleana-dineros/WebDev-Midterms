@@ -11,7 +11,26 @@ class Blog extends Model
 {
     protected $primaryKey = 'blog_id';
 
+    protected static function booted(): void {
+        static::forceDeleting(function (Blog $blog) {
+            $blog->comments()->withTrashed()->forceDelete();
+            $blog->tags()->detach();
+        });
+    }
+
     public function user(){
-        return $this->belongsTo(BlogUser::class, 'user_id');
+        return $this->belongsTo(BlogUser::class, 'user_id', 'user_id')->withTrashed();
+    }
+
+    public function category() {
+        return $this->belongsTo(Category::class, 'category_id', 'category_id');
+    }
+
+    public function tags() {
+        return $this->belongsToMany(Tag::class, 'blog_tags', 'blog_id', 'tag-id');
+    }
+
+    public function comments() {
+        return $this->hasMany(Comment::class, 'blog_id', 'blog_id')->latest();
     }
 }

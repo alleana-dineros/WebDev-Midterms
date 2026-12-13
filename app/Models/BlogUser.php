@@ -32,7 +32,22 @@ class BlogUser extends Authenticatable
         ];
     }
 
+    public static function booted(): void {
+        static::forceDeleting(function (BlogUser $user) {
+            $user->comments()->withTrashed()->forceDelete();
+            $user->blogs()->withTrashed()->each(function($blog) {
+                $blog->comoments()->withTrashed()->forceDelete();
+                $blog->tags()->detach();
+                $blog->forceDelete();
+            });
+        });
+    }
+
     public function blogs(){
-        return $this->hasMany(Blog::class, 'user_id');
+        return $this->hasMany(Blog::class, 'user_id', 'user_id');
+    }
+
+    public function comments() {
+        return $this->hasMany(Comment::class, 'user_id', 'user_id');
     }
 }

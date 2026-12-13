@@ -10,8 +10,14 @@ use Illuminate\Support\Facades\DB;
 
 class BlogController extends Controller
 {
-    public function blogList(){
-        $blogs = Blog::with('user')->latest()->get();
+    public function blogList(Request $request){
+        $query = Blog::with(['user', 'category', 'tags'])->latest();
+        if ($request->filled('tag')) {
+            $query->whereHas('tags', fn($q) => $q->where('tag_name', $request->tag));
+        }
+
+        $blogs = $query->get();
+        //$blogs = Blog::with('user')->latest()->get();
         return view('blog.list', compact('blogs'));
     }
 
@@ -30,5 +36,19 @@ class BlogController extends Controller
        
         return redirect()->route('blog.list');
     }
+
+    public function show($id) {
+        $blog = Blog::with(['user', 'category', 'tags', 'comments.user'])->findOrFail($id);
+        $users = BlogUser::all();
+
+        return view('blog.show', compact('blog', 'users'));
+   }
+
+   public function destroy($id) {
+    $blog = Blog::findOrFail($id);
+    $blog->delete();
+
+    return redirect()->route('blog.list')->with('success', 'Blog moved to Trash. ');
+   }
 
 }

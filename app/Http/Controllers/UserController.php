@@ -21,5 +21,12 @@ class UserController extends Controller
         
         return redirect()->route('user')->with('success', 'User saved');
     }
+
+    public function destroy($id) {
+        $user = BlogUser::findOrFail($id);
+        $user->delete();
+
+        return redirect()->route('user')->with('success', "{user->name} moved to Trash !");
+    }
 }
 
