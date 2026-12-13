@@ -9,7 +9,7 @@ use Illuminate\Http\Request;
 class TrashController extends Controller
 {
     public function index() {
-        $deletedUsers = BlogUser::onlyTrashed()->latest('deleted-at')->get();
+        $deletedUsers = BlogUser::onlyTrashed()->latest('deleted_at')->get();
         $deletedBlogs = Blog::onlyTrashed()->with('user')->latest('deleted_at')->get();
         return view('trash.index', compact('deletedUsers', 'deletedBlogs'));
     }

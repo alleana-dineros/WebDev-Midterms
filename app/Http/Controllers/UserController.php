@@ -14,10 +14,12 @@ class UserController extends Controller
     }
 
     public function userSave(Request $request){
-        BlogUser::create([
-            'name' => $request->input('name'), 
-            'email' => $request->input('email')
+        $validated = $request->validate([
+            'name'  => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'max:255', 'unique:blog_users,email'],
         ]);
+
+        BlogUser::create($validated);
         
         return redirect()->route('user')->with('success', 'User saved');
     }
@@ -26,7 +28,7 @@ class UserController extends Controller
         $user = BlogUser::findOrFail($id);
         $user->delete();
 
-        return redirect()->route('user')->with('success', "{user->name} moved to Trash !");
+        return redirect()->route('user')->with('success', "{$user->name} moved to Trash !");
     }
 }
 

@@ -11,5 +11,7 @@
     <div class="my-3">
         @yield('content')
     </div>
+
+    @include('components.delete-modal')
 </body>
 </html>

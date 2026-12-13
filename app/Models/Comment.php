@@ -11,13 +11,13 @@ class Comment extends Model
 
     protected $table = 'blog_comments';
     protected $primaryKey = 'comment_id';
-    protected $fillable = ['blog-id', 'user_id', 'comment'];
+    protected $fillable = ['blog_id', 'user_id', 'comment'];
 
     public function blog() {
         return $this->belongsTo(Blog::class, 'blog_id', 'blog_id')->withTrashed();
     }
 
     public function user() {
-        return $this->belongsTo(BlogUser::class, 'user-id', 'user-id')->withTrashed();
+        return $this->belongsTo(BlogUser::class, 'user_id', 'user_id')->withTrashed();
     }
 }

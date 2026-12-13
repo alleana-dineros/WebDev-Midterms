@@ -27,12 +27,14 @@ class BlogController extends Controller
     }
 
     public function blogSave(Request $request){
-        Blog::create([
-            'author_id' => $request->input('author_id'),
-            'title' => $request->input('title'), 
-            'desc' => $request->input('desc'), 
-            'body'=> $request->input('body')
+       $validated = $request->validate([
+            'user_id'     => ['required', 'exists:blog_users,user_id'],
+            'title'       => ['required', 'string', 'max:255'],
+            'description' => ['required', 'string', 'max:255'],
+            'body'        => ['required', 'string'],
         ]);
+
+        Blog::create($validated);
        
         return redirect()->route('blog.list');
     }

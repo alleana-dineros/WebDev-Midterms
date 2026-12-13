@@ -10,6 +10,16 @@
     </div>
     @endif
 
+    @if ($errors->any())
+        <div class="alert alert-danger">
+            <ul class="mb-0">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
     <form class ="mb-3" action = "{{ route('user.userSave')}}" method="POST">
     @csrf
         <div class="row g-3 py-2 align-items-end">
@@ -44,8 +54,23 @@
                     <td>{{ $user -> name}}</td>
                     <td>{{ $user -> email}}</td>
                     <td>{{ $user -> blogs_count}}</td>
+                     <td>
+                        <button type="button"
+                            class="btn btn-link text-danger text-decoration-none p-0"
+                            data-bs-toggle="modal"
+                            data-bs-target="#deleteConfirmModal"
+                            data-title="Delete user?"
+                            data-message="{{ $user->name }} will be moved to Trash, and can be restored."
+                            data-action="{{ route('user.destroy', $user->user_id) }}"
+                            data-confirm-label="Delete">
+                            Delete
+                        </button>
+                    </td>
                 </tr>
             @empty
+                <tr>
+                    <td colspan="4" class="text-muted">No users found.</td>
+                </tr>
 
             @endforelse
             </tbody>
