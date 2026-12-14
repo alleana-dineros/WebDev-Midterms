@@ -28,6 +28,10 @@
                     <a class="nav-link active" href="#">Trash</a>
                 </li>
 
+                <li class="nav-item">
+                    <a class="nav-link active" href="{{ route('trash.index') }}">Trash</a>
+                </li>
+
             </ul>
         </div>
 

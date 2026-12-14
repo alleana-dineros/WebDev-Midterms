@@ -197,7 +197,19 @@
             <div class="eb-tags">
                 @foreach($tags as $tag)
                     <label><input type="checkbox" name="tags[]" value="{{ $tag->tag_id }}" {{ in_array($tag->tag_id, old('tags', isset($blog) ? $blog->tags->pluck('tag_id')->toArray() : [])) ? 'checked' : '' }}> {{ $tag->tag_name }}</label>
+<div class="container py-3 border">
+    <h1>Create Blog</h1>
+
+    @if ($errors->any())
+        <div class="alert alert-danger">
+            <ul class="mb-0">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
                 @endforeach
+            </ul>
+        </div>
+    @endif
+    @endforeach
             </div>
         </div>
 

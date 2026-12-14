@@ -16,9 +16,7 @@ use Illuminate\Notifications\Notifiable;
 class BlogUser extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable;
-
-    use SoftDeletes;
+    use HasFactory, Notifiable, SoftDeletes;
     protected $table = 'blog_users';
     protected $primaryKey = 'user_id';
 
@@ -35,8 +33,26 @@ class BlogUser extends Authenticatable
         ];
     }
 
-    public function blogs(){
-        return $this->hasMany(Blog::class, 'user_id');
+    protected static function booted(): void
+    {
+        static::forceDeleting(function (BlogUser $user) {
+            $user->comments()->withTrashed()->forceDelete();
+            $user->blogs()->withTrashed()->each(function ($blog) {
+                $blog->comments()->withTrashed()->forceDelete();
+                $blog->tags()->detach();
+                $blog->forceDelete();
+            });
+        });
+    }
+
+    public function blogs()
+    {
+        return $this->hasMany(Blog::class, 'user_id', 'user_id');
+    }
+
+    public function comments()
+    {
+        return $this->hasMany(Comment::class, 'user_id', 'user_id');
     }
 
     public function status(){
