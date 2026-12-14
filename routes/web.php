@@ -14,8 +14,10 @@ Route::post('/users', [UserController::class, 'userSave'])->name('user.userSave'
 
 // BLogs
 Route::get('/blogs', [BlogController::class, 'blogList'])->name('blog.list'); 
-Route::get('/blogs/create', [BlogController::class,'create'])->name('blog.create'); 
-Route::post('/blogs', [BlogController::class, 'blogSave'])-> name('blog.blogSave'); 
+Route::get('/blogs/create', [BlogController::class,'create'])->name('blog.create');
+Route::get('/blogs/{id}/edit', [BlogController::class, 'edit'])->name('blog.edit'); 
+Route::post('/blogs', [BlogController::class, 'store'])-> name('blog.store');
+Route::put('/blogs/{blog}', [BlogController::class, 'update'])->name('blog.update'); 
 
 // Fallback
 Route::fallback(function(){
