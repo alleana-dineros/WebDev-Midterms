@@ -1,7 +1,7 @@
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
     <div class="container-fluid">
 
-        <a class="navbar-brand" href="#">My Blog</a>
+        <a class="navbar-brand" href="{{ route('user.list') }}">My Blog</a>
 
         <button class="navbar-toggler" type="button"
             data-bs-toggle="collapse"
@@ -13,7 +13,7 @@
             <ul class="navbar-nav ms-auto">
 
                 <li class="nav-item">
-                    <a class="nav-link active" href="{{ route('user') }}">Users</a>
+                    <a class="nav-link active" href="{{ route('user.list') }}">Users</a>
                 </li>
 
                 <li class="nav-item">
@@ -22,6 +22,10 @@
 
                 <li class="nav-item">
                     <a class="nav-link active" href="{{ route('blog.create') }}">New Blog</a>
+                </li>
+                
+                <li class="nav-item">
+                    <a class="nav-link active" href="#">Trash</a>
                 </li>
 
             </ul>
