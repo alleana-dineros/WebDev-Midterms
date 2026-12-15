@@ -3,62 +3,12 @@
 
 @section('content')
 
-<div class="container py-3">
-    @if (session('success'))
-        <div class="alert alert-success">{{ session('success') }}</div>
-    @endif
-    @if (request('tag'))
-        <div class="mb-3">
-            <span class="text-muted">Filtered by tag:</span>
-            <span class="badge bg-info-subtle text-info-emphasis">{{ request('tag') }}</span>
-            <a href="{{ route('blog.list') }}" class="small ms-2">Clear filter</a>
-        </div>
-    @endif
-
-    <table class="table">
-        <thead>
-            <tr>
-                <th scope="col">Title</th>
-                <th scope="col">Description</th>
-                <th scope="col">Author</th>
-                <th scope="col">Created</th>
-            </tr>
-        </thead>
-        <tbody>
-            @forelse($blogs as $blog)
-            <tr>
-                <td><a href="{{ route('blog.show', $blog->blog_id) }}">{{ $blog->title }}</a></td>
-                <td>{{ $blog -> description}}</td>
-                <td>{{ $blog -> user?-> name ?? 'Unknown' }}</td>    
-                <td>{{ $blog -> created_at->format('M, j, Y')}}</td>
-                <td>
-                    <button type="button"
-                        class="btn btn-link text-danger text-decoration-none p-0"
-                        data-bs-toggle="modal"
-                        data-bs-target="#deleteConfirmModal"
-                        data-title="Delete blog?"
-                        data-message="&quot;{{ $blog->title }}&quot; will be moved to Trash, and can be restored."
-                        data-action="{{ route('blog.destroy', $blog->blog_id) }}"
-                        data-confirm-label="Delete">
-                        Delete
-                    </button>
-                </td>
-            
-            </tr>
-            @empty
-
-            <tr>
-                <td colspan="5" class="text-muted">No blogs yet.</td>
-            </tr>
-
-            @endforelse
-        </tbody>
-    </table>
-</div>
-@endsection
-
 <style>
-    .bl-page, .bl-page * { box-sizing: border-box; }
+    .bl-page,
+    .bl-page * {
+        box-sizing: border-box;
+    }
+
     .bl-page {
         max-width: 1100px;
         margin: 0 auto;
@@ -74,6 +24,7 @@
         align-items: center;
         margin-bottom: 24px;
     }
+
     .bl-header h1 {
         margin: 0;
         font-size: 28px;
@@ -96,7 +47,11 @@
         text-decoration: none;
         white-space: nowrap;
     }
-    .bl-btn:hover { background: #000; color: #fff; }
+
+    .bl-btn:hover {
+        background: #000;
+        color: #fff;
+    }
 
     /* Filter bar */
     .bl-filters {
@@ -104,7 +59,12 @@
         gap: 14px;
         margin-bottom: 32px;
     }
-    .bl-search { position: relative; flex: 1; }
+
+    .bl-search {
+        position: relative;
+        flex: 1;
+    }
+
     .bl-search svg {
         position: absolute;
         left: 14px;
@@ -115,6 +75,7 @@
         color: #888;
         pointer-events: none;
     }
+
     .bl-filters input[type="text"],
     .bl-filters select {
         width: 100%;
@@ -129,10 +90,20 @@
         outline: none;
         margin: 0;
     }
-    .bl-filters input[type="text"] { padding-left: 40px; }
-    .bl-filters input::placeholder { color: #9a9a9a; }
+
+    .bl-filters input[type="text"] {
+        padding-left: 40px;
+    }
+
+    .bl-filters input::placeholder {
+        color: #9a9a9a;
+    }
+
     .bl-filters input:focus,
-    .bl-filters select:focus { border-color: #1a1a1a; }
+    .bl-filters select:focus {
+        border-color: #1a1a1a;
+    }
+
     .bl-filters select {
         width: 230px;
         appearance: none;
@@ -149,6 +120,7 @@
         grid-template-columns: repeat(3, 1fr);
         gap: 24px;
     }
+
     .bl-card {
         display: flex;
         flex-direction: column;
@@ -158,6 +130,7 @@
         background: #fff;
         min-height: 200px;
     }
+
     .bl-tag {
         align-self: flex-start;
         font-size: 12px;
@@ -168,12 +141,14 @@
         color: #4a3f9f;
         margin-bottom: 14px;
     }
+
     .bl-card h3 {
         margin: 0 0 8px;
         font-size: 18px;
         font-weight: 600;
         line-height: 1.3;
     }
+
     .bl-card p {
         margin: 0;
         font-size: 14px;
@@ -181,6 +156,7 @@
         color: #666;
         flex: 1;
     }
+
     .bl-foot {
         display: flex;
         justify-content: space-between;
@@ -192,15 +168,40 @@
         font-size: 13px;
         color: #555;
     }
-    .bl-foot .bl-meta { white-space: nowrap; }
-    .bl-actions { display: flex; gap: 16px; white-space: nowrap; }
-    .bl-actions a {
+
+    .bl-foot .bl-meta {
+        white-space: nowrap;
+    }
+
+    .bl-actions {
+        display: flex;
+        gap: 16px;
+        white-space: nowrap;
+    }
+
+    .bl-actions a,
+    .bl-actions button {
         font-size: 14px;
         text-decoration: none;
+        background: none;
+        border: 0;
+        padding: 0;
+        font-family: inherit;
+        cursor: pointer;
     }
-    .bl-actions a.bl-edit { color: #2a6db0; }
-    .bl-actions a.bl-delete { color: #c9423b; }
-    .bl-actions a:hover { text-decoration: underline; }
+
+    .bl-actions .bl-edit {
+        color: #2a6db0;
+    }
+
+    .bl-actions .bl-delete {
+        color: #c9423b;
+    }
+
+    .bl-actions a:hover,
+    .bl-actions button:hover {
+        text-decoration: underline;
+    }
 
     /* Pagination */
     .bl-pages {
@@ -208,6 +209,7 @@
         gap: 8px;
         margin-top: 32px;
     }
+
     .bl-pages a {
         min-width: 34px;
         height: 34px;
@@ -221,13 +223,17 @@
         text-decoration: none;
         background: #fff;
     }
+
     .bl-pages a.bl-active {
         background: #1a1a1a;
         border-color: #1a1a1a;
         color: #fff;
     }
 
-    .bl-pages a:hover:not(.bl-active) { background: #f4f4f4; }
+    .bl-pages a:hover:not(.bl-active) {
+        background: #f4f4f4;
+    }
+
     .bl-pages span {
         min-width: 34px;
         height: 34px;
@@ -242,12 +248,32 @@
     }
 
     @media (max-width: 900px) {
-        .bl-grid { grid-template-columns: repeat(2, 1fr); }
+        .bl-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
     }
+
     @media (max-width: 600px) {
-        .bl-grid { grid-template-columns: 1fr; }
-        .bl-filters { flex-wrap: wrap; }
-        .bl-filters select { width: 100%; }
+        .bl-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .bl-filters {
+            flex-wrap: wrap;
+        }
+
+        .bl-filters select {
+            width: 100%;
+        }
+    }
+
+    .bl-card h3 a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .bl-card h3 a:hover {
+        text-decoration: underline;
     }
 </style>
 
@@ -261,8 +287,8 @@
     <form class="bl-filters" method="GET" action="{{ route('blog.list') }}">
         <div class="bl-search">
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-                <circle cx="6.5" cy="6.5" r="4.5"/>
-                <path d="M10 10l4 4"/>
+                <circle cx="6.5" cy="6.5" r="4.5" />
+                <path d="M10 10l4 4" />
             </svg>
             <input type="text" name="q" placeholder="Search title" value="{{ request('q') }}">
         </div>
@@ -270,14 +296,14 @@
         <select name="author">
             <option value="">All authors</option>
             @foreach($users as $user)
-                <option value="{{ $user->user_id }}" {{ request('author') == $user->user_id ? 'selected' : '' }}>{{ $user->name }}</option>
+            <option value="{{ $user->user_id }}" {{ request('author') == $user->user_id ? 'selected' : '' }}>{{ $user->name }}</option>
             @endforeach
         </select>
 
         <select name="category">
             <option value="">All categories</option>
             @foreach($categories as $category)
-                <option value="{{ $category->category_id }}" {{ request('category') == $category->category_id ? 'selected' : '' }}>{{ $category->category_name }}</option>
+            <option value="{{ $category->category_id }}" {{ request('category') == $category->category_id ? 'selected' : '' }}>{{ $category->category_name }}</option>
             @endforeach
         </select>
 
@@ -288,38 +314,43 @@
         @foreach($blogs as $blog)
         <div class="bl-card">
             <span class="bl-tag"> {{ $blog->category->category_name ?? 'Uncategorized' }}</span>
-            <h3> {{ $blog->title }} </h3>
+            <h3><a href="{{ route('blog.show', $blog->blog_id) }}">{{ $blog->title }}</a></h3>
             <p> {{ $blog->description }} </p>
             <div class="bl-foot">
                 <span class="bl-meta"> {{$blog->user->name ?? 'Unknown' }} · {{$blog->created_at->format('M d')}} </span>
                 <span class="bl-actions">
-                    <a href="{{ route('blog.edit', $blog->blog_id)}}" class="bl-edit">Edit</a>
-                    <a href="#" class="bl-delete">Delete</a>
+                    <a href="{{ route('blog.edit', $blog->blog_id) }}" class="bl-edit">Edit</a>
+                    <button type="button"
+                        class="bl-delete"
+                        data-bs-toggle="modal"
+                        data-bs-target="#deleteConfirmModal"
+                        data-title="Delete blog?"
+                        data-message="&quot;{{ $blog->title }}&quot; will be moved to Trash, and can be restored."
+                        data-action="{{ route('blog.destroy', $blog->blog_id) }}"
+                        data-confirm-label="Delete">
+                        Delete
+                    </button>
                 </span>
             </div>
         </div>
         @endforeach
-
-        
-
     </div>
 
-    
     <div class="bl-pages">
         @if($blogs->onFirstPage())
-            <span>‹</span>
+        <span>‹</span>
         @else
-            <a href="{{ $blogs->previousPageUrl() }}">‹</a>
+        <a href="{{ $blogs->previousPageUrl() }}">‹</a>
         @endif
 
         @foreach($blogs->getUrlRange(1, $blogs->lastPage()) as $page => $url)
-            <a href="{{ $url }}" class="{{ $page == $blogs->currentPage() ? 'bl-active' : '' }}">{{ $page }}</a>
+        <a href="{{ $url }}" class="{{ $page == $blogs->currentPage() ? 'bl-active' : '' }}">{{ $page }}</a>
         @endforeach
 
         @if($blogs->hasMorePages())
-            <a href="{{ $blogs->nextPageUrl() }}">›</a>
+        <a href="{{ $blogs->nextPageUrl() }}">›</a>
         @else
-            <span>›</span>
+        <span>›</span>
         @endif
     </div>
 

@@ -26,6 +26,6 @@ class CommentController extends Controller
         $blogId = $comment->blog_id;
         $comment->delete();
 
-        return redirect()->route('blog.show', $blogId)->with('success', 'Comemnt deleted.');
+        return redirect()->route('blog.show', $blogId)->with('success', 'Comment deleted.');
     }
 }

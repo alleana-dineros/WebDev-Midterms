@@ -4,7 +4,7 @@ use App\Http\Controllers\BlogController;
 use App\Http\Controllers\BlogUserController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\TrashController;
-use App\Http\Controllers\UserController;
+//use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 // Users
@@ -18,9 +18,9 @@ Route::prefix('users')->group(function(){
 });
 
 // Users
-Route::get('/users', [UserController::class,'userView'])->name('user');
-Route::post('/users', [UserController::class, 'userSave'])->name('user.userSave');
-Route::delete('/users/{id}', [UserController::class, 'destroy'])->name('user.destroy'); //softdelete user tas punta trash
+//Route::get('/users', [UserController::class,'userView'])->name('user');
+//Route::post('/users', [UserController::class, 'userSave'])->name('user.userSave');
+//Route::delete('/users/{id}', [UserController::class, 'destroy'])->name('user.destroy'); //softdelete user tas punta trash
 
 // BLogs
 Route::get('/blogs', [BlogController::class, 'blogList'])->name('blog.list');  

@@ -22,18 +22,18 @@ class UserRequest extends FormRequest
      * @return array<string, ValidationRule|array<mixed>|string>
      */
     public function rules(): array
-    {
-        $userId = $this->route('user')?->id ?? $this->route('user_id'); 
+{
+    $userId = $this->route('id');
 
-        return [
-            'name' => ['required', 'string', 'max:255'],
-            'email' => [
-                'required', 'email',
-                Rule::unique('blog_users', 'email')->ignore($userId, 'user_id'),
-            ],
-            'status_id' => ['nullable', 'exists:statuses,id'],
-        ];
-    }
+    return [
+        'name' => ['required', 'string', 'max:255'],
+        'email' => [
+            'required', 'email',
+            Rule::unique('blog_users', 'email')->ignore($userId, 'user_id'),
+        ],
+        'status_id' => ['nullable', 'exists:statuses,id'],
+    ];
+}
 
     public function messages(){
         return[
