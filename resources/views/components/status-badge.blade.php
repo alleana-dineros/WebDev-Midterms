@@ -4,7 +4,7 @@
     <span class="badge bg-secondary-subtle text-secondary">
         No status
     </span>
-@elseif($status->name == 'Active')
+@elseif($status->name === 'online')
     <span class="badge bg-success-subtle text-success">
         {{ $status->display_name }}
     </span>
