@@ -140,6 +140,12 @@
         background: #ebe8fa;
         color: #4a3f9f;
         margin-bottom: 14px;
+
+        .bl-tag-0 { background: #ebe8fa; color: #4a3f9f; } /* purple */
+        .bl-tag-1 { background: #e1f3e8; color: #1f7a45; } /* green  */
+        .bl-tag-2 { background: #fdebd8; color: #a15a0c; } /* orange */
+        .bl-tag-3 { background: #e0eefb; color: #1f5f9e; } /* blue   */
+        .bl-tag-4 { background: #fbe3e6; color: #a8323f; } /* red    */
     }
 
     .bl-card h3 {
@@ -313,7 +319,16 @@
     <div class="bl-grid">
         @foreach($blogs as $blog)
         <div class="bl-card">
-            <span class="bl-tag"> {{ $blog->category->category_name ?? 'Uncategorized' }}</span>
+            @php
+            $category = $blog->category;
+            $showTag = $category && $category->category_name !== 'No Category';
+            @endphp
+
+            @if($showTag)
+            <span class="bl-tag bl-tag-{{ $category->category_id % 5 }}">
+                {{ $category->category_name }}
+            </span>
+            @endif
             <h3><a href="{{ route('blog.show', $blog->blog_id) }}">{{ $blog->title }}</a></h3>
             <p> {{ $blog->description }} </p>
             <div class="bl-foot">

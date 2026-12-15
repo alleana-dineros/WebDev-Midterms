@@ -4,20 +4,20 @@
 @section('content')
 <div class="container py-3" style="max-width: 820px;">
     @if (session('success'))
-        <div class="alert alert-success alert-dismissible fade show" role="alert">
-            {{ session('success') }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        </div>
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        {{ session('success') }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
     @endif
 
     @if ($errors->any())
-        <div class="alert alert-danger">
-            <ul class="mb-0">
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
+    <div class="alert alert-danger">
+        <ul class="mb-0">
+            @foreach ($errors->all() as $error)
+            <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
     @endif
 
     <div class="card mb-4">
@@ -40,24 +40,33 @@
             <div class="d-flex flex-wrap align-items-center gap-2 text-muted small mb-4">
                 <span>{{ $blog->user->name ?? 'Unknown Author' }}</span>
 
-                @if($blog->category)
-                    <span class="badge bg-primary-subtle text-primary-emphasis">
-                        {{ $blog->category->category_name }}
-                    </span>
+                @if($blog->category && $blog->category->category_name !== 'No Category')
+                <span class="badge bg-primary-subtle text-primary-emphasis">
+                    {{ $blog->category->category_name }}
+                </span>
                 @endif
 
                 @foreach($blog->tags as $tag)
-                    <a href="{{ route('blog.list', ['tag' => $tag->tag_name]) }}"
-                       class="badge bg-info-subtle text-info-emphasis text-decoration-none">
-                        {{ $tag->tag_name }}
-                    </a>
+                <a href="{{ route('blog.list', ['tag' => $tag->tag_name]) }}"
+                    class="badge bg-info-subtle text-info-emphasis text-decoration-none">
+                    {{ $tag->tag_name }}
+                </a>
                 @endforeach
 
                 <span>{{ $blog->created_at?->format('M j, Y') }}</span>
             </div>
 
             <div class="blog-body">
-                {!! strip_tags($blog->body, '<p><br><b><strong><i><em><u><ul><ol><li><a><h1><h2><h3><h4><blockquote><code><pre>') !!}
+                {!! strip_tags($blog->body, '<p><br><b><strong><i><em><u>
+                                        <ul>
+                                            <ol>
+                                                <li><a>
+                                                        <h1>
+                                                            <h2>
+                                                                <h3>
+                                                                    <h4>
+                                                                        <blockquote><code>
+                                                                                <pre>') !!}
             </div>
         </div>
     </div>
